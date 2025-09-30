@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Liste des auteurs</title>
+</head>
+<body>
+    <h1>Liste des auteurs</h1>
+
+    {% if authors is defined and authors|length > 0 %}
+        <p>Nombre d’auteurs : {{ authors|length }}</p>
+
+        <ul>
+            {% set totalBooks = 0 %}
+            {% for author in authors %}
+                {% set totalBooks = totalBooks + author.nb_books %}
+                <li>
+                    <strong>{{ author.username|upper }}</strong> — Livres : {{ author.nb_books }}
+                    <a href="{{ path('author_details', {'id': author.id}) }}">détails</a>
+                </li>
+            {% endfor %}
+        </ul>
+
+        <p>Total livres : {{ totalBooks }}</p>
+    {% else %}
+        <p>Aucun auteur trouvé.</p>
+    {% endif %}
+</body>
+</html>
